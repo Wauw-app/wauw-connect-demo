@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Wauw demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>My Lifting App</h1>
+  <p class="dim">A tiny sample app that stores its videos in Wauw.</p>
+  <div id="mode-badge" class="badge"></div>
+</header>
+
+<main>
+  <!-- Signed out -->
+  <section id="signed-out" class="card" hidden>
+    <h2>Keep your lift videos in Wauw</h2>
+    <p class="dim">Your videos live in your own Wauw account. You can disconnect anytime.</p>
+    <button id="connect" class="primary">Sign in with Wauw</button>
+  </section>
+
+  <!-- Mock consent (only in mock mode, stands in for app.wauw.app/oauth/authorize) -->
+  <section id="mock-consent" class="card consent" hidden>
+    <p class="dim small">app.wauw.app (mock)</p>
+    <h2><span class="app-name">My Lifting App</span> wants to connect to your Wauw</h2>
+    <ul>
+      <li><b>Post lifts</b> to your Wauw. They're private until you share them.</li>
+    </ul>
+    <div class="row">
+      <button id="mock-allow" class="primary">Allow</button>
+      <button id="mock-cancel">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Signed in -->
+  <section id="signed-in" hidden>
+    <div class="card">
+      <div class="row between">
+        <h2>Post a lift</h2>
+        <button id="disconnect" class="link">Disconnect Wauw</button>
+      </div>
+      <form id="lift-form">
+        <label>Exercise
+          <input id="exercise-search" placeholder="Search, e.g. bench" autocomplete="off">
+        </label>
+        <ul id="exercise-results" class="results"></ul>
+        <p id="exercise-picked" class="dim small"></p>
+        <div class="row">
+          <label>Weight (kg)<input id="weight" type="number" step="0.5" min="0"></label>
+          <label>Reps<input id="reps" type="number" min="1"></label>
+        </div>
+        <label>Video<input id="video" type="file" accept="video/*"></label>
+        <button class="primary" type="submit">Post to Wauw</button>
+        <p id="post-status" class="dim small" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h2>My lifts</h2>
+        <button id="refresh" class="link">Refresh</button>
+      </div>
+      <ul id="lifts" class="lifts"></ul>
+      <p id="lifts-empty" class="dim" hidden>Nothing posted from this app yet.</p>
+    </div>
+  </section>
+
+  <section id="player-wrap" class="card" hidden>
+    <div class="row between"><h2 id="player-title"></h2><button id="player-close" class="link">Close</button></div>
+    <video id="player" controls playsinline></video>
+  </section>
+
+  <details class="card settings">
+    <summary>Settings</summary>
+    <p class="dim small">Mock mode runs entirely in your browser against a fake Wauw that follows the Partner API spec. Switch to Real when the API is live.</p>
+    <label><input type="radio" name="mode" value="mock"> Mock</label>
+    <label><input type="radio" name="mode" value="real"> Real</label>
+    <label>Wauw base URL<input id="base-url" placeholder="https://app.wauw.app"></label>
+    <label>Client ID<input id="client-id" placeholder="from app.wauw.app/developers"></label>
+    <p class="dim small">Redirect URI to register: <code id="redirect-uri"></code></p>
+    <button id="save-settings">Save</button>
+  </details>
+</main>
+
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
